@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علوش & أيوته | حكاية حبنا</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- نافذة عرض الصورة المكبرة عند الضغط عليها -->
+    <div class="lightbox-overlay hidden" id="lightboxOverlay">
+        <div class="lightbox-card">
+            <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="إغلاق">✕</button>
+            <img id="lightboxImg" src="" alt="صورة مكبرة">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+            <div class="lightbox-nav">
+                <button type="button" class="lightbox-nav-btn" id="prevPhotoBtn">الصورة السابقة →</button>
+                <button type="button" class="lightbox-nav-btn" id="nextPhotoBtn">← الصورة التالية</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة اختيار الأغنية الأولى -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-box">
+            <span class="badge-top">إهداء خاص إلى أيوته.. بنتي الأولى</span>
+            <h1>قبل أن نبدأ حكايتنا.. اختاري لحن البداية</h1>
+            <p class="intro-sub">أغنيتان لهما مكانة لا تُنسى في قلبي وقلبك</p>
+
+            <div class="song-choices">
+                <div class="choice-card" id="choice1">
+                    <img src="song1.jpg" alt="60 دقيقة حياة">
+                    <h3>60 دقيقة حياة</h3>
+                    <p>أول أغنية أهديتِني إياها يا أيوته</p>
+                    <span class="play-pill">تشغيل والدخول للموقع</span>
+                </div>
+
+                <div class="choice-card" id="choice2">
+                    <img src="song2.jpg" alt="خليني في حضنك">
+                    <h3>خليني في حضنك</h3>
+                    <p>أول أغنية أهديتُها لكِ من قلبي</p>
+                    <span class="play-pill">تشغيل والدخول للموقع</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مشغل صوت مصغر عائم -->
+    <div class="mini-player hidden" id="miniPlayer">
+        <span id="nowPlayingName">جاري التشغيل...</span>
+        <button type="button" id="toggleAudioBtn">إيقاف مؤقت</button>
+    </div>
+    <audio id="bgAudio" loop></audio>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-wrapper hidden" id="mainWrapper">
+
+        <header class="hero-section">
+            <div class="names-crown">علوش ❤️ أيوته</div>
+            <h1>إلى حبيبتي وطفلتي المدللة.. أيوته</h1>
+            <p class="hero-quote">
+                "منذ اللحظة الأولى التي نطق فيها قلبي باسمكِ، أدركت أن العمر يبدأ من عندكِ وينتهي إليكِ..
+                أنتِ حبيبتي، ورفيقة دربي، وبنتي الأولى التي أرى فيها كل الدنيا."
+            </p>
+        </header>
+
+        <!-- عداد حبنا منذ 1 يناير 2026 -->
+        <section class="card timer-section">
+            <h2>كم مضى على اعترافي بحبي لكِ؟</h2>
+            <p class="date-note">منذ اللحظة الأولى في يوم 1 / 1 / 2026 وحتى هذه الثانية</p>
+            <div class="timer-grid">
+                <div class="time-box"><span id="tYears">0</span><small>سنة</small></div>
+                <div class="time-box"><span id="tMonths">0</span><small>شهر</small></div>
+                <div class="time-box"><span id="tDays">0</span><small>يوم</small></div>
+                <div class="time-box"><span id="tHours">0</span><small>ساعة</small></div>
+                <div class="time-box"><span id="tMinutes">0</span><small>دقيقة</small></div>
+                <div class="time-box"><span id="tSeconds">0</span><small>ثانية</small></div>
+            </div>
+        </section>
+
+        <!-- عداد أعياد الميلاد -->
+        <section class="card">
+            <h2>كم بقي على أعياد ميلادنا؟</h2>
+            <p class="section-desc">أنتظر يوم ميلادكِ كما ينتظر الظمآن قطرة مطر</p>
+            <div class="birthday-grid">
+                <div class="birthday-card">
+                    <h3>عيد ميلاد أيوته (17 يناير)</h3>
+                    <div class="bday-days"><span id="ayotaBdayDays">0</span> <small>يوم متبقي</small></div>
+                    <p class="bday-sub">كل عام وأنتِ أجمل هدية في عمري</p>
+                </div>
+                <div class="birthday-card">
+                    <h3>عيد ميلاد علوش (1 سبتمبر)</h3>
+                    <div class="bday-days"><span id="aloshBdayDays">0</span> <small>يوم متبقي</small></div>
+                    <p class="bday-sub">وعيدي الحقيقي هو وجودكِ معي كل يوم</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- أزرار المفاجآت والرسائل -->
+        <section class="card buttons-section">
+            <h2>مفاجآت ورسائل خاصة لكِ يا أيوته</h2>
+            <p class="section-desc">اضغطي على أي زر لتقرئي رسائلي أو تطلقِ مفاجأة القلوب</p>
+
+            <div class="love-buttons">
+                <button type="button" class="love-btn surprise-hearts-btn" id="heartsSurpriseBtn">مفاجأة القلوب 💖</button>
+                <button type="button" class="love-btn surprise-short-btn" id="shortSurpriseBtn">رسالة مفاجأة قصيرة ✨</button>
+                <button type="button" class="love-btn" data-msg="msg1">رسالة اعتراف</button>
+                <button type="button" class="love-btn" data-msg="msg2">لماذا أنتِ بنتي الأولى؟</button>
+                <button type="button" class="love-btn" data-msg="msg3">قصيدة غزل لعيونك</button>
+                <button type="button" class="love-btn" data-msg="msg4">وعدي الأبدي لكِ</button>
+                <button type="button" class="love-btn" data-msg="msg5">كلمة من علوش</button>
+            </div>
+
+            <div class="message-display" id="messageDisplay">
+                <h3>رسالة خاصة لكِ</h3>
+                <p id="messageText">اختاري أي زر بالأعلى لتظهر لكِ رسالتي أو مفاجأتي هنا يا أجمل ما في حياتي.</p>
+            </div>
+        </section>
+
+        <!-- رسالة طويلة من علوش إلى أيوته -->
+        <section class="card long-letter-section">
+            <h2>رسالة طويلة من علوش إلى حبيبته وبنته الأولى أيوته</h2>
+            <div class="long-letter-box">
+                <p>حبيبتي الغالية وطِفلتي المدللة أيوته،</p>
+                <p>
+                    أكتب لكِ هذه السطور وقلبي يفيض بكل ما لا تستطيع الكلمات أن تحمله، منذ تلك الدقيقة الأولى من يوم
+                    الأول من يناير 2026 التي اعترفت لكِ فيها بحبي، تغيّر كل شيء في داخلي وأصبح لوجودكِ معنى مختلف
+                    تماماً. لم تكوني مجرد حبيبة دخلت حياتي، بل صرتِ بنتي الأولى التي أحبها بعين الحنان والخوف
+                    والاهتمام، والتي أرى فيها براءة الدنيا وجمالها.
+                </p>
+                <p>
+                    أتذكر أول أغنية أهديتِني إياها "60 دقيقة حياة" وكيف سكنت في ذاكرتي، وأتذكر أغنيتي الأولى لكِ
+                    "خليني في حضنك" التي خرجت من قلبي إليكِ بكل صدق. أحب تفاصيلنا الصغيرة، أحب أن أراكِ تكبرين
+                    وتحققين حلمكِ لتكوني دكتورةً يفتخر بها الجميع، وأنا معكِ خطوة بخطوة كمبرمج وصاحب شركة حلول برمجية
+                    أجعل من نجاحكِ أولويتي وراحة بالكِ غايتي.
+                </p>
+                <p>
+                    ومهما مرت الأيام وتغيرت الظروف، سيبقى وعدنا وحلمنا ببيتنا الصغير وبأطفالنا "وتين" و"مفيد" نوراً
+                    يضيء طريقنا. ستبقين دائماً يا أيوته حبي الأول، وطفلتي التي لا تكبر أبداً في عيني، وسأظل أحبكِ
+                    بكل ما أوتيت من قلب ووفاء.
+                </p>
+                <p class="letter-sign">إلى الأبد.. حبيبك ووالد طفلتك الأولى، علوش ❤️</p>
+            </div>
+        </section>
+
+        <!-- صورنا وإحنا صغار -->
+        <section class="card">
+            <h2>تخيّلي لو التقينا ونحن صغار</h2>
+            <p class="section-desc">صورتان تجمع براءة طفولتنا معاً.. وكأن القدر كتبنا لبعضنا منذ الصغر</p>
+            <div class="photos-grid two-cols">
+                <div class="photo-frame">
+                    <img src="childhood1.jpg" alt="صورتنا ونحن صغار 1">
+                    <p>براءة طفولتنا معاً.. أول حلم تحقق</p>
+                </div>
+                <div class="photo-frame">
+                    <img src="childhood2.jpg" alt="صورتنا ونحن صغار 2">
+                    <p>من يومها وقلبي ينتظر أن يكبر معكِ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الصور المفضلة بيننا -->
+        <section class="card">
+            <h2>صورنا المفضلة في عيون بعضنا</h2>
+            <div class="photos-grid two-cols">
+                <div class="photo-frame">
+                    <img src="ayota-fav.jpg" alt="أكثر صورة تحبها أيوته">
+                    <h3>أكثر صورة تحبها أيوته</h3>
+                    <p>كل تفصيلة فيها تسرق قلبي من جديد</p>
+                </div>
+                <div class="photo-frame">
+                    <img src="alosh-fav.jpg" alt="أكثر صورة من صور علوش تحبها أيوته">
+                    <h3>أكثر صورة من صوري تحبينها</h3>
+                    <p>أحب نفسي أكثر حين أراها بعينيكِ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ألبوم جميع صور علوش (50 صورة في نفس المجلد) -->
+        <section class="card">
+            <h2>ألبوم صور علوش الخاص بأيوته (50 صورة)</h2>
+            <p class="section-desc">اضغطي على أي صورة لتفتح لكِ بشكل واضح وكبير</p>
+            <div class="gallery-grid" id="aloshGallery"></div>
+        </section>
+
+        <!-- تفاصيلنا المفضلة -->
+        <section class="card">
+            <h2>تفاصيلنا الصغيرة التي أعشقها</h2>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <h3>تواريخ ميلادنا</h3>
+                    <p><strong>ميلاد أميرتي أيوته:</strong> 17 / 1 / 2009</p>
+                    <p><strong>ميلاد حبيبك علوش:</strong> 1 / 9 / 2005</p>
+                </div>
+                <div class="detail-item">
+                    <h3>أكلاتنا المفضلة</h3>
+                    <p><strong>أكلة أيوته المفضلة:</strong> الشاورما</p>
+                    <p><strong>أكلة علوش المفضلة:</strong> الكبسة</p>
+                </div>
+                <div class="detail-item">
+                    <h3>أغانينا المفضلة</h3>
+                    <p><strong>أغنية أيوته المفضلة:</strong> خيبت توقعاتك</p>
+                    <p><strong>أغنية علوش المفضلة:</strong> الحب جاني وجميع أغاني أصالة</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- فنانتنا المفضلة أصالة نصري -->
+        <section class="card asala-card">
+            <img src="asala.jpg" alt="الفنانة أصالة نصري" class="asala-img">
+            <div class="asala-text">
+                <h2>فنانتنا المفضلة: أصالة نصري</h2>
+                <p>
+                    لأن صوتها يترجم مشاعرنا في كل لحظة، أصبحت أصالة نصري رفيقة حكايتنا،
+                    من أغانيها بدأنا وبإحساسها نعيش أجمل ذكرياتنا معاً.
+                </p>
+            </div>
+        </section>
+
+        <!-- حلمنا ومستقبلنا وعائلتنا الصغيرة -->
+        <section class="card future-card">
+            <h2>حلمنا ومستقبلنا القادم بإذن الله</h2>
+            <div class="future-grid">
+                <div class="future-box">
+                    <h3>طموحنا ونجاحنا</h3>
+                    <p>
+                        أنتِ ستصبحين بإذن الله <strong>أجمل وأنجح دكتورة</strong> تداوي القلوب،
+                        وأنا سأكون <strong>مبرمجاً وصاحب شركة حلول برمجية</strong> أفتخر بكِ وأسندكِ في كل خطوة.
+                    </p>
+                </div>
+                <div class="future-box">
+                    <h3>عائلتنا الصغيرة</h3>
+                    <p>
+                        واتفقنا أن نزيّن بيتنا بأجمل اسمين في الدنيا:
+                        بنتنا الأولى <strong>"وتين"</strong> وولدنا الأول <strong>"مفيد"</strong>،
+                        لنعيش معهم أجمل قصة حب وعائلة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="love-footer">
+            <p class="poem">
+                يا أيوته العمر يا نبض الوريدِ ويا .. أحلى حكاية حبٍّ في شراييني<br>
+                إن غبتِ عني فكل الكون في ظلمٍ .. وإن حضرتِ فنور الحب يكفيني
+            </p>
+            <span class="sign">صُنع بكل حب من علوش إلى حبيبته أيوته ❤️</span>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

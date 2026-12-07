@@ -1,0 +1,709 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: linear-gradient(135deg, #2b0a1c 0%, #4a1230 45%, #1f0714 100%);
+    color: #fff5f8;
+    min-height: 100vh;
+    position: relative;
+}
+
+.hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    color: rgba(255, 133, 179, 0.35);
+    animation: floatUp linear infinite;
+    user-select: none;
+}
+
+.burst-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 950;
+    animation: burstFloat linear forwards;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes burstFloat {
+    0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-112vh) scale(1.25) rotate(240deg);
+        opacity: 0;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* نافذة فتح الصورة المكبرة */
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 2, 8, 0.92);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1200;
+}
+
+.lightbox-card {
+    position: relative;
+    background: rgba(38, 9, 25, 0.96);
+    border: 1px solid rgba(255, 133, 179, 0.5);
+    border-radius: 20px;
+    padding: 46px 14px 16px;
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #ff5e9c;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.lightbox-card img {
+    max-width: 100%;
+    max-height: 65vh;
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    border: 2px solid #ff85b3;
+    object-fit: contain;
+}
+
+.lightbox-caption {
+    margin-top: 10px;
+    color: #ffd1e3;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.lightbox-nav {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lightbox-nav-btn {
+    background: linear-gradient(135deg, #ff5e9c, #d6337c);
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* شاشة اختيار الأغنية الأولى */
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #521436 0%, #1d0613 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 18px 14px 36px;
+    z-index: 1000;
+}
+
+.intro-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 168, 204, 0.35);
+    border-radius: 22px;
+    padding: 24px 16px;
+    max-width: 780px;
+    width: 100%;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.badge-top {
+    display: inline-block;
+    background: rgba(255, 105, 165, 0.25);
+    border: 1px solid #ff85b3;
+    color: #ffd1e3;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.intro-box h1 {
+    font-size: 22px;
+    line-height: 1.45;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.intro-sub {
+    color: #f7c6d9;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.song-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.choice-card {
+    background: rgba(30, 8, 20, 0.78);
+    border: 2px solid rgba(255, 133, 179, 0.35);
+    border-radius: 18px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.choice-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff69a5;
+    box-shadow: 0 12px 28px rgba(255, 105, 165, 0.35);
+}
+
+.choice-card img {
+    width: 220px;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid #ff85b3;
+    margin-bottom: 10px;
+}
+
+.choice-card h3 {
+    color: #ff9ec4;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.choice-card p {
+    color: #f2d5e0;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.play-pill {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff5e9c, #ff85b3);
+    color: #fff;
+    padding: 7px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* مشغل صوت مصغر عائم */
+.mini-player {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: 360px;
+    margin: 0 auto;
+    background: rgba(36, 9, 24, 0.94);
+    border: 1px solid #ff7eb3;
+    padding: 9px 14px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    z-index: 900;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.mini-player span {
+    font-size: 12px;
+    color: #ffd1e3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mini-player button {
+    background: #ff5e9c;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* المحتوى الرئيسي */
+.main-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 20px 12px 76px;
+}
+
+.hero-section {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 158, 196, 0.3);
+    border-radius: 20px;
+    padding: 26px 16px;
+    margin-bottom: 20px;
+}
+
+.names-crown {
+    font-size: 19px;
+    font-weight: bold;
+    color: #ff9ec4;
+    margin-bottom: 8px;
+}
+
+.hero-section h1 {
+    font-size: 24px;
+    line-height: 1.45;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.hero-quote {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #ffe3ee;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 158, 196, 0.25);
+    border-radius: 20px;
+    padding: 20px 14px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    text-align: center;
+    color: #ff9ec4;
+    font-size: 20px;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+.section-desc, .date-note {
+    text-align: center;
+    color: #f5c9da;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* عداد الحب */
+.timer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.time-box {
+    background: rgba(26, 6, 17, 0.78);
+    border: 1px solid #ff7eb3;
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.time-box span {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.time-box small {
+    color: #ff9ec4;
+    font-size: 13px;
+}
+
+/* عداد أعياد الميلاد */
+.birthday-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.birthday-card {
+    background: rgba(26, 6, 17, 0.78);
+    border: 1px solid rgba(255, 133, 179, 0.4);
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+}
+
+.birthday-card h3 {
+    color: #ff9ec4;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.bday-days span {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.bday-days small {
+    font-size: 14px;
+    color: #ff85b3;
+    margin-right: 4px;
+}
+
+.bday-sub {
+    margin-top: 8px;
+    color: #f4cde0;
+    font-size: 13px;
+}
+
+/* الأزرار الرومانسية */
+.love-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.love-btn {
+    background: linear-gradient(135deg, #ff5e9c, #d6337c);
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 25px;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 4px 12px rgba(255, 94, 156, 0.28);
+}
+
+.love-btn.surprise-hearts-btn {
+    background: linear-gradient(135deg, #ff2e7e, #ff7eb3);
+}
+
+.love-btn.surprise-short-btn {
+    background: linear-gradient(135deg, #c92a76, #ff5e9c);
+}
+
+.love-btn:hover {
+    transform: scale(1.03);
+}
+
+.message-display {
+    background: rgba(26, 6, 17, 0.82);
+    border: 1px dashed #ff85b3;
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+}
+
+.message-display h3 {
+    color: #ff9ec4;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.message-display p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #fff0f6;
+}
+
+/* خانة الرسالة الطويلة */
+.long-letter-box {
+    background: rgba(26, 6, 17, 0.78);
+    border: 1px solid rgba(255, 133, 179, 0.38);
+    border-radius: 16px;
+    padding: 18px 15px;
+    line-height: 1.95;
+    font-size: 15px;
+    color: #fff2f7;
+}
+
+.long-letter-box p {
+    margin-bottom: 14px;
+}
+
+.letter-sign {
+    text-align: left;
+    font-weight: bold;
+    color: #ff9ec4;
+    margin-bottom: 0 !important;
+}
+
+/* شبكة الصور */
+.photos-grid.two-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.photo-frame {
+    background: rgba(26, 6, 17, 0.75);
+    border: 1px solid rgba(255, 133, 179, 0.35);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+}
+
+.photo-frame img {
+    width: 60%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #ff85b3;
+    margin-bottom: 10px;
+}
+
+.photo-frame h3 {
+    color: #ff9ec4;
+    margin-bottom: 4px;
+    font-size: 16px;
+}
+
+.photo-frame p {
+    color: #f5d0de;
+    font-size: 13.5px;
+}
+
+/* معرض 50 صورة في نفس المجلد */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-height: 540px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.gallery-item {
+    background: rgba(26, 6, 17, 0.78);
+    border: 1px solid rgba(255, 133, 179, 0.35);
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-3px);
+    border-color: #ff7eb3;
+}
+
+.gallery-item img {
+    width: 70%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 133, 179, 0.55);
+    margin-bottom: 5px;
+}
+
+.gallery-item span {
+    display: block;
+    font-size: 12.5px;
+    color: #ffd1e3;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.detail-item {
+    background: rgba(26, 6, 17, 0.75);
+    border: 1px solid rgba(255, 133, 179, 0.3);
+    border-radius: 16px;
+    padding: 16px 14px;
+    line-height: 1.85;
+    font-size: 14.5px;
+}
+
+.detail-item h3 {
+    color: #ff9ec4;
+    margin-bottom: 8px;
+    font-size: 16.5px;
+    border-bottom: 1px solid rgba(255, 133, 179, 0.25);
+    padding-bottom: 6px;
+}
+
+/* بطاقة أصالة نصري */
+.asala-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+}
+
+.asala-img {
+    width: 145px;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ff85b3;
+}
+
+.asala-text p {
+    line-height: 1.85;
+    color: #ffe3ee;
+    font-size: 15px;
+}
+
+/* بطاقة المستقبل */
+.future-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.future-box {
+    background: rgba(26, 6, 17, 0.75);
+    border: 1px solid rgba(255, 133, 179, 0.35);
+    border-radius: 16px;
+    padding: 16px 14px;
+}
+
+.future-box h3 {
+    color: #ff9ec4;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.future-box p {
+    line-height: 1.85;
+    color: #fff0f6;
+    font-size: 14.5px;
+}
+
+/* التذييل */
+.love-footer {
+    text-align: center;
+    padding: 18px 10px;
+}
+
+.poem {
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: #ffd1e3;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.sign {
+    color: #ff85b3;
+    font-size: 14px;
+}
+
+@media (min-width: 720px) {
+    .main-wrapper {
+        padding: 32px 20px 60px;
+    }
+
+    .hero-section {
+        padding: 38px 24px;
+    }
+
+    .hero-section h1 {
+        font-size: 32px;
+    }
+
+    .card {
+        padding: 26px 24px;
+    }
+
+    .card h2 {
+        font-size: 24px;
+    }
+
+    .timer-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 14px;
+        max-height: 700px;
+    }
+
+    .asala-card {
+        flex-direction: row;
+        text-align: right;
+    }
+
+    .asala-text h2 {
+        text-align: right;
+    }
+}
